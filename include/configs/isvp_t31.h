@@ -476,7 +476,7 @@
 #define CONFIG_CMD_MTDPARTS
 #define CONFIG_MTD_PARTITIONS
 #define CONFIG_MTD_DEVICE
-
+#if 0
 /* GMAC */
 #define GMAC_PHY_MII	1
 #define GMAC_PHY_RMII	2
@@ -494,7 +494,6 @@
 
 #define CONFIG_NET_GMAC
 
-
 #define CONFIG_GPIO_IP101G_RESET	GPIO_PB(28)
 #define CONFIG_GPIO_IP101G_RESET_ENLEVEL	0
 
@@ -504,6 +503,7 @@
 #define CONFIG_GATEWAYIP        193.169.4.1
 #define CONFIG_NETMASK          255.255.255.0
 #define CONFIG_ETHADDR          00:d0:d0:00:95:27
+#endif
 
 /* GPIO */
 #define CONFIG_JZ_GPIO
@@ -511,12 +511,14 @@
 /**
  * Command configuration.
  */
+#if 0
 #ifdef CONFIG_SFC_NOR
 #define CONFIG_CMD_TFTPDOWNLOAD     1 /* tftpdownload support */
 #endif
 #define CONFIG_CMD_WATCHDOG	/* watchdog support */
 #define CONFIG_CMD_NET		/* networking support			*/
 #define CONFIG_CMD_PING
+#endif
 #define CONFIG_CMD_BOOTD	/* bootd			*/
 #define CONFIG_CMD_SAVEENV	/* saveenv			*/
 
