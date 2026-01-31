@@ -61,6 +61,7 @@ ENDIANNESS ?= -EB
 # used as gp.
 #
 
+PLATFORM_CPPFLAGS              += -msoft-float
 PLATFORM_CPPFLAGS		+= -std=gnu89 -DCONFIG_MIPS -D__MIPS__
 PLATFORM_CPPFLAGS		+= -G 0 $(ENDIANNESS)
 PLATFORM_LDFLAGS		+= -G 0 -static -n -nostdlib $(ENDIANNESS)
