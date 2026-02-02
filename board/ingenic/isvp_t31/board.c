@@ -68,6 +68,16 @@ void board_usb_init(void)
 }
 #endif /* CONFIG_USB_GADGET */
 
+#define GPIO_NUM_BLUE		38
+#define GPIO_NUM_YELLOW		39
+#define GPIO_NUM_TF_EN		47
+#define GPIO_NUM_TF_CD		48
+#define GPIO_NUM_SDUPGRADE	51
+#define GPIO_NUM_SD_ABLE	54
+#define GPIO_NUM_WIFI_EN	58
+#define GPIO_NUM_NIGNTH		60
+#define GPIO_NUM_SPK_ABLE	63
+
 int misc_init_r(void)
 {
 #if 0 /* TO DO */
@@ -76,12 +86,33 @@ int misc_init_r(void)
 	/* set MAC address */
 	eth_setenv_enetaddr("ethaddr", mac);
 #endif
+
+#if 0
 	/* used for usb_dete */
 	gpio_enable_pull_up(GPIO_PB(24));//UART1 rx
 
 	// HiChip boards
 	gpio_request(62,"hichip_mmc_enable");
 	gpio_direction_output(62,0);
+#endif
+
+	/* mw 0xb0011134 0x300 1 */
+	*(volatile uint32_t *)0xb0011134 = 0x300;
+
+	gpio_request(GPIO_NUM_WIFI_EN, "wifi_enable_gpio");
+	gpio_direction_output(GPIO_NUM_WIFI_EN, 0);
+
+	gpio_request(GPIO_NUM_YELLOW, "yellow_gpio");
+	gpio_direction_output(GPIO_NUM_YELLOW, 1);
+
+	gpio_request(GPIO_NUM_BLUE, "blue_gpio");
+	gpio_direction_output(GPIO_NUM_BLUE, 0);
+
+	gpio_request(GPIO_NUM_SD_ABLE, "SD_able_gpio");
+	gpio_direction_output(GPIO_NUM_SD_ABLE, 0);
+
+	gpio_request(GPIO_NUM_WIFI_EN, "wifi_enable_gpio");
+	gpio_direction_output(GPIO_NUM_WIFI_EN, 1);
 
 	return 0;
 }
